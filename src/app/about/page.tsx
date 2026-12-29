@@ -1,0 +1,3 @@
+export default function AboutPage() {
+  return <main className="page-main"><span className="eyebrow">About the website</span><h1>What is Top 10?</h1><p className="page-lead">Top 10 brings together focused, carefully prepared rankings. Each list will have a dedicated page, with a matching video and useful written context.</p><section className="blank-panel"><div><strong>Built for discovery.</strong><p>Find us through search, watch on YouTube, and return to explore the full list.</p></div></section></main>;
+}
