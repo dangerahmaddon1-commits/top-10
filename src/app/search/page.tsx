@@ -1,3 +1,2 @@
-export default function SearchPage() {
-  return <main className="page-main"><span className="eyebrow">Find a ranking</span><h1>Search Top 10</h1><p className="page-lead">Search will find published lists once the content library is added.</p><section className="blank-panel"><div><strong>Search is being prepared.</strong><p>No lists have been added yet.</p></div></section></main>;
-}
+export const metadata = { title: "Search", description: "Find researched Top 10 rankings by topic." };
+export default function SearchPage() { return <main className="page-main"><span className="eyebrow">Find a ranking</span><h1>Search Top 10</h1><p className="page-lead">Search will become active when the first approved rankings are published. The search page is reserved in the site structure.</p><section className="blank-panel"><div><strong>Search index is waiting for content.</strong><p>No ranking data has been added yet, so there are no search results to show.</p></div></section></main>; }
