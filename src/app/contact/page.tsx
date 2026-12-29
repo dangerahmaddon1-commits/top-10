@@ -1,2 +1,2 @@
-export const metadata = { title: "Contact", description: "Contact the Top 10 website team." };
+export const metadata = { title: "Contact", description: "Contact the Top 10 website team.", robots: { index: false, follow: true } };
 export default function ContactPage() { return <main className="page-main"><span className="eyebrow">Get in touch</span><h1>Contact Top 10</h1><p className="page-lead">A public contact method will be added when the site owner chooses one.</p><section className="blank-panel"><div><strong>Contact details coming later.</strong><p>No email address or contact form has been published yet.</p></div></section></main>; }
