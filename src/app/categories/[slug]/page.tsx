@@ -1,21 +1,47 @@
 const known: Record<string, { title: string; description: string }> = {
-  anime: { title: "Anime", description: "Explore focused anime rankings, characters, stories and recommendations." },
-  games: { title: "Games", description: "Explore game rankings by genre, platform, budget and play style." },
-  movies: { title: "Movies", description: "Discover movie rankings, hidden gems and films worth watching." },
-  dramas: { title: "Dramas", description: "Find dramas and television stories from around the world." },
-  "web-series": { title: "Web Series", description: "Explore streaming shows and web series worth your time." },
-  websites: { title: "Websites", description: "Discover useful, entertaining and unusual websites." }
+  "anime": { title: "Anime", description: "Anime series, films, characters, genres and recommendations." },
+  "manga": { title: "Manga", description: "Manga series, creators, genres and reading recommendations." },
+  "games": { title: "Video Games", description: "PC, console and mobile games, genres and gaming guides." },
+  "mobile-games": { title: "Mobile Games", description: "Android and iOS games, including free and low-spec picks." },
+  "movies": { title: "Movies", description: "Films across genres, countries, eras and streaming platforms." },
+  "tv-shows": { title: "TV Shows", description: "Television series, seasons, characters and viewing guides." },
+  "dramas": { title: "Dramas", description: "Korean, Chinese, Japanese, Turkish and other international dramas." },
+  "web-series": { title: "Web Series", description: "Web-first series and streaming originals." },
+  "documentaries": { title: "Documentaries", description: "Documentary films and series covering real-world subjects." },
+  "books": { title: "Books", description: "Fiction, non-fiction, authors and reading recommendations." },
+  "comics": { title: "Comics & Graphic Novels", description: "Comic books, graphic novels, characters and publishers." },
+  "music": { title: "Music", description: "Artists, albums, genres, songs and music discoveries." },
+  "technology": { title: "Technology", description: "Devices, software, innovations and practical tech guides." },
+  "apps": { title: "Apps", description: "Useful apps for productivity, creativity, learning and entertainment." },
+  "websites": { title: "Websites", description: "Useful, educational, entertaining and unusual websites." },
+  "ai-tools": { title: "AI Tools", description: "AI websites, assistants, creative tools and productivity services." },
+  "gadgets": { title: "Gadgets", description: "Consumer electronics, accessories and everyday tech." },
+  "education": { title: "Education", description: "Learning resources, courses, study tools and educational platforms." },
+  "science": { title: "Science", description: "Scientific discoveries, concepts, inventions and explainers." },
+  "history": { title: "History", description: "Historical events, people, places and eras." },
+  "travel": { title: "Travel", description: "Destinations, attractions, experiences and travel guides." },
+  "food": { title: "Food & Drink", description: "Dishes, cuisines, recipes and food discoveries." },
+  "sports": { title: "Sports", description: "Sports, teams, athletes, competitions and equipment." },
+  "fitness": { title: "Fitness", description: "Exercise, training, sports activities and fitness resources." },
+  "automotive": { title: "Automotive", description: "Cars, motorcycles, vehicles and automotive technology." },
+  "business": { title: "Business", description: "Companies, entrepreneurship, brands and business resources." },
+  "finance": { title: "Personal Finance", description: "Money concepts, financial tools and educational resources." },
+  "lifestyle": { title: "Lifestyle", description: "Everyday interests, practical guides and lifestyle discoveries." },
+  "nature": { title: "Nature & Wildlife", description: "Animals, plants, ecosystems and natural wonders." },
+  "space": { title: "Space & Astronomy", description: "Planets, missions, astronomy and space exploration." },
+  "architecture": { title: "Architecture", description: "Buildings, design, landmarks and architectural styles." },
+  "art-design": { title: "Art & Design", description: "Artists, visual styles, design tools and creative work." },
+  "photography": { title: "Photography", description: "Cameras, photographers, techniques and photo inspiration." },
+  "internet-culture": { title: "Internet Culture", description: "Online trends, creators, communities and digital culture." },
+  "mythology": { title: "Mythology & Folklore", description: "Myths, legends, folklore and cultural stories." },
+  "language": { title: "Language", description: "Languages, dictionaries, learning methods and linguistics." },
+  "careers": { title: "Careers & Jobs", description: "Career paths, job resources, workplace skills and professions." },
+  "home-garden": { title: "Home & Garden", description: "Home improvement, gardening, decor and practical household guides." },
+  "fashion": { title: "Fashion & Beauty", description: "Clothing, style, grooming and beauty topics." },
+  "pets": { title: "Pets", description: "Pet care resources, breeds, animals and accessories." },
+  "video-filmmaking": { title: "Video & Filmmaking", description: "Cameras, editing tools, creators and production techniques." },
+  "events": { title: "Events & Festivals", description: "Festivals, cultural events and notable celebrations." }
 };
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const category = known[params.slug];
-  return { title: category ? category.title : "Category", description: category?.description ?? "Explore Top 10 lists by category." };
-}
-export default function CategoryPage({ params }: { params: { slug: string } }) {
-  const category = known[params.slug];
-  const title = category?.title ?? params.slug.replaceAll("-", " ").replace(/\b\w/g, c => c.toUpperCase());
-  return <main className="page-main">
-    <span className="eyebrow">Explore category</span><h1>{title}</h1>
-    <p className="page-lead">{category?.description ?? "A home for focused Top 10 rankings in this category."}</p>
-    <section className="blank-panel"><div><strong>Lists will appear here.</strong><p>We’ll add and publish rankings after the content is supplied and approved.</p></div></section>
-  </main>;
-}
+type RouteProps = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: RouteProps) { const { slug } = await params; const category = known[slug]; return { title: category?.title ?? "Category", description: category?.description ?? "Explore Top 10 rankings by category." }; }
+export default async function CategoryPage({ params }: RouteProps) { const { slug } = await params; const category = known[slug]; if (!category) return <main className="page-main"><h1>Category not found</h1><a className="text-link" href="/categories">Browse all categories →</a></main>; return <main className="page-main"><a className="back-link" href="/categories">← All categories</a><span className="eyebrow">Top 10 category</span><h1>{category.title}</h1><p className="page-lead">{category.description}</p><section className="blank-panel"><div><strong>Ranked lists will appear here.</strong><p>This category is ready. Research and approved list content will be added later.</p></div></section></main>; }
