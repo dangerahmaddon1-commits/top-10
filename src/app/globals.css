@@ -55,3 +55,18 @@ a{color:inherit;text-decoration:none}
 .footer-links{display:flex;gap:20px;font-size:.8rem;font-weight:650;color:#55545a}
 @media(max-width:760px){.wrap,.site-header,.footer-inner,.page-main{width:min(100% - 36px,1160px)}.site-header{height:70px}.nav-links{gap:14px;font-size:.78rem}.nav-search{display:none}.hero{grid-template-columns:1fr;gap:34px;padding-top:55px;padding-bottom:58px}.hero-art{min-height:280px}.art-window{height:215px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-heading{align-items:start;flex-direction:column;gap:4px}.empty-feature{grid-template-columns:1fr;padding:27px;margin-bottom:55px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
 @media(max-width:460px){.category-grid{grid-template-columns:1fr}.category-card{min-height:175px}.nav-links a:nth-child(2){display:none}.hero h1{font-size:clamp(3.6rem,17vw,5rem)}}
+
+/* Directory and secondary-page structure */
+.text-link,.back-link,.feature-link{color:var(--accent);font-size:.84rem;font-weight:800}
+.back-link{display:inline-block;margin-bottom:28px}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:38px}
+.directory-card{position:relative;display:flex;flex-direction:column;min-height:170px;padding:20px;border:1px solid var(--line);border-radius:15px;background:#fff;transition:transform .18s ease,border-color .18s ease}
+.directory-card:hover{transform:translateY(-3px);border-color:#aaa49a}
+.directory-number{font-size:.65rem;font-weight:850;letter-spacing:.1em;color:var(--muted)}
+.directory-arrow{position:absolute;right:19px;top:15px;color:var(--accent)}
+.directory-card h2{font-size:1.15rem;letter-spacing:-.04em;margin:22px 0 6px}
+.directory-card p{font-size:.78rem;line-height:1.5;color:var(--muted);margin:0}
+.art-index{align-self:flex-start;padding:7px 10px;border:1px solid #777;border-radius:99px;color:#f4c84c;font-size:.65rem;font-weight:850;letter-spacing:.12em}
+.feature-link{display:inline-block;margin-top:8px}
+@media(max-width:760px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.directory-grid{grid-template-columns:1fr}.directory-card{min-height:145px}}
